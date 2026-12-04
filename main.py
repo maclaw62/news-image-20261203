@@ -182,7 +182,8 @@ def build():
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    out_dir = os.environ.get("OUTPUT_DIR", here)
+    out_dir = (os.environ.get("MAKEFUN_OUTPUT_DIR")
+               or os.environ.get("OUTPUT_DIR", here))
     os.makedirs(out_dir, exist_ok=True)
     img = build()
     img.save(os.path.join(out_dir, "entry.png"))
